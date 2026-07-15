@@ -1,0 +1,41 @@
+# ============================================
+# RAG校园助手 - Python依赖
+# 安装: pip install -r requirements.txt
+# ============================================
+
+# --- 数据处理 ---
+pandas>=2.0.0
+numpy>=1.24.0
+
+# --- 文档解析 ---
+PyMuPDF>=1.23.0          # PDF解析
+python-docx>=0.8.11       # Word解析（可选）
+langchain-text-splitters>=0.1.0  # 文本分块
+
+# --- Embedding & 向量检索 ---
+sentence-transformers>=2.5.0
+faiss-cpu>=1.7.4
+
+# --- 机器学习 (课程核心) ---
+scikit-learn>=1.3.0
+xgboost>=2.0.0
+
+# --- 可视化 ---
+matplotlib>=3.7.0
+seaborn>=0.12.0
+
+# --- LLM调用 ---
+openai>=1.0.0             # DeepSeek API (兼容OpenAI SDK)
+
+# --- Web服务 (可选加分) ---
+fastapi>=0.109.0
+uvicorn[standard]>=0.27.0
+pydantic>=2.6.0
+
+# --- 工具 ---
+loguru>=0.7.0
+python-dotenv>=1.0.0
+tqdm>=4.66.0
+
+# --- 数据集下载 (仅方案1需要) ---
+datasets>=2.14.0          # HuggingFace datasets (下载THUCNews)

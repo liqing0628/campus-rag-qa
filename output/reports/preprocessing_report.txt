@@ -1,0 +1,25 @@
+============================================================
+数据处理报告
+============================================================
+处理时间: 2026-07-07 20:54:34
+文档类别数: 3
+总文档数: 1053
+总chunks数: 1350
+Embedding维度: 1024
+特征表: 1350行 × 58列
+
+各类别统计:
+  academic: 450 chunks
+  campus_life: 450 chunks
+  regulations: 450 chunks
+
+特征列说明:
+  emb_0 ~ emb_49: BGE Embedding 前50维
+  text_length: 文本长度(字符数)
+  sentence_count: 句子数量
+  avg_sentence_len: 平均句子长度
+  paragraph_count: 段落数量
+  has_numbers: 是否包含数字
+  has_english: 是否包含英文字母
+  unique_char_ratio: 唯一字符比例
+  category: 文档类别标签(分类任务的y)

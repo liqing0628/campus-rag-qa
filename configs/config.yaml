@@ -1,0 +1,87 @@
+# ============================================
+# RAG校园助手 - 全局配置文件
+# ============================================
+
+# --- 项目信息 ---
+project:
+  name: "RAG校园智能问答系统"
+  version: "1.0"
+  author: "YOUR_NAME / YOUR_STUDENT_ID / YOUR_CLASS"
+
+# --- 数据路径 ---
+paths:
+  raw_data: "data/raw"
+  processed_data: "data/processed"
+  vector_db: "data/vector_db"
+  figures: "output/figures"
+  models: "output/models"
+  reports: "output/reports"
+
+# --- 文本分块参数 ---
+chunking:
+  chunk_size: 400          # 每块字符数 (可根据文档量调整300~500)
+  chunk_overlap: 80        # 重叠字符数
+  separators: ["\n\n", "\n", "。", ".", " ", ""]
+
+# --- Embedding 模型 ---
+embedding:
+  model_name: "BAAI/bge-large-zh-v1.5"  # 中文效果最佳
+  # model_name: "BAAI/bge-base-zh-v1.5"   # 备选: 768维, ~400MB, 更快更省内存
+  dim: 1024                # bge-large输出维度 (bge-base则为768)
+  batch_size: 32           # 向量化批处理大小
+  device: "cpu"            # 16GB内存无独显, 用CPU
+
+# --- FAISS 索引 ---
+faiss:
+  index_type: "FlatL2"     # 暴力检索, 数据量小时最快
+  metric: "L2"             # 欧氏距离
+
+# --- 检索参数 ---
+retrieval:
+  top_k: 20                # 初检返回数量
+  rerank_top_k: 5          # 重排后保留数量
+  confidence_threshold: 0.3 # 低于此分数的chunk不采用
+
+# --- DeepSeek LLM ---
+llm:
+  provider: "deepseek"
+  model: "deepseek-chat"
+  api_key_env: "DEEPSEEK_API_KEY"   # 从环境变量读取
+  base_url: "https://api.deepseek.com"
+  temperature: 0.1
+  max_tokens: 1024
+
+# --- 机器学习训练参数 ---
+ml:
+  test_size: 0.3
+  cv_folds: 10             # 10折交叉验证
+  random_seed: 123
+  classification:
+    models:
+      - "LogisticRegression"
+      - "LDA"
+      - "QDA"
+      - "DecisionTree"
+      - "KNN"
+      - "SVM"
+      - "RandomForest"
+      - "XGBoost"
+    metrics: ["accuracy", "precision", "recall", "f1", "roc_auc"]
+  clustering:
+    k_range: [2, 3, 4, 5, 6, 7, 8, 9, 10]
+  dim_reduction:
+    n_components_pca: 2
+    n_components_tsne: 2
+    perplexity: 30
+
+# --- 三类文档 (3份数据集) ---
+datasets:
+  - name: "regulations"
+    label_cn: "规章制度类"
+    description: "宿舍管理、图书馆规定、校园安全、奖惩制度等校园管理文档"
+  - name: "academic"
+    label_cn: "教务信息类"
+    description: "培养方案、考试管理、学籍学位、选课指南等教务相关文档"
+  - name: "campus_life"
+    label_cn: "校园生活类"
+    description: "学生组织、社团管理、校园服务、文化活动等校园生活文档"

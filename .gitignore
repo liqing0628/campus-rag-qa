@@ -1,0 +1,38 @@
+# Models (large files, download separately)
+/models/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.eggs/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+~$*.docx
+~$*.xlsx
+
+# Personal / sensitive
+*.docx
+*.pdf
+.env
+论文/
+
+# Claude skills (user-specific)
+.claude/
+
+# Temporary files
+*.log
+output/reports/processing.log
+output/reports/docx_analysis.json
